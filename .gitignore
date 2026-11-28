@@ -77,3 +77,5 @@ Testing/
 *.ipch
 *.pch
 *.idb
+/StudyRoomTracker/StudyRoomTracker/Study_room_tracker_data.csv
+/StudyRoomTracker/StudyRoomTrackerGUI/Study_room_tracker_data.csv

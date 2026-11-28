@@ -16,6 +16,14 @@ int main() {
 	std::string studentType;
 	std::string name;
 	ReservationManager reservationManagerObject;
+	FileManager fileManagerObject(reservationManagerObject);
+	try {
+		fileManagerObject.readingFromFile();
+	}
+	catch (const std::exception& e) {
+		std::cout << e.what() << '\n';
+		return 1;
+	}
 
 	
 	while (true) {
@@ -105,7 +113,6 @@ int main() {
 		}
 		
 		try {
-			FileManager fileManagerObject(reservationManagerObject);
 			fileManagerObject.writingToFile();
 		}
 		catch (const std::runtime_error& e) {

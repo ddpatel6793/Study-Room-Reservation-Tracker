@@ -3,6 +3,7 @@
 #include <QtWidgets/QMainWindow>
 #include "ui_StudyRoomTrackerGUI.h"
 #include "ReservationManager.h"
+#include "FileManager.h"
 
 class StudyRoomTrackerGUI : public QMainWindow
 {
@@ -20,6 +21,7 @@ private slots:
 private:
     Ui::StudyRoomTrackerGUIClass ui;
     ReservationManager reservationManagerObject;
+    FileManager fileManagerObject{ reservationManagerObject };
     
 };
 

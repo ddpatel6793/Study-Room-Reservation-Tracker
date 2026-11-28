@@ -1,10 +1,17 @@
 #include "StudyRoomTrackerGUI.h"
 #include <QtWidgets/QApplication>
+#include <exception>
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     QApplication app(argc, argv);
-    StudyRoomTrackerGUI window;
-    window.show();
-    return app.exec();
+
+    try {
+        StudyRoomTrackerGUI window;
+        window.show();
+        return app.exec();
+    }
+    catch (const std::exception& e) {
+        return 1;
+    }
 }

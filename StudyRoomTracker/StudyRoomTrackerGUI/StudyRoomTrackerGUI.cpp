@@ -5,14 +5,25 @@
 #include "ReservationManager.h"
 #include<QInputDialog>
 #include<string>
+#include "FileManager.h"
 StudyRoomTrackerGUI::StudyRoomTrackerGUI(QWidget *parent)
     : QMainWindow(parent)
 {
     ui.setupUi(this);
+    try {
+        fileManagerObject.readingFromFile();
+
+    }
+    catch (const std::exception& e) {
+        QMessageBox::critical(this, "File Error", e.what());
+        throw;
+    }
+   
     connect(ui.viewAllRoomsButton, &QPushButton::clicked,
         this, &StudyRoomTrackerGUI::onViewAllRoomsClicked);
     connect(ui.reserveRoomButton, &QPushButton::clicked, this, &StudyRoomTrackerGUI::onReserveRoomClicked);
     connect(ui.CancelReservationButton, &QPushButton::clicked, this, &StudyRoomTrackerGUI::onCancelReservationClicked);
+
 }
 
 StudyRoomTrackerGUI::~StudyRoomTrackerGUI()
@@ -66,6 +77,7 @@ void StudyRoomTrackerGUI::onReserveRoomClicked() {
     std::string studenttype = studentType.toStdString();
     try {
         reservationManagerObject.reserveRoom(roomNumber, name, studenttype);
+        fileManagerObject.writingToFile();
         QMessageBox::information(this, "Reservation Successful", "Room successfully reserved!");
     }
     catch (const std::exception& e) {
@@ -86,6 +98,7 @@ void StudyRoomTrackerGUI::onCancelReservationClicked() {
     std::string regularName = studentName.toStdString();
     try {
         reservationManagerObject.cancelingReservation(regularName, roomNumber);
+        fileManagerObject.writingToFile();
         QMessageBox::information(this, "Room reservation", "Cancelled Successfully");
 
     }
