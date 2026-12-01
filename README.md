@@ -1,6 +1,6 @@
 # Study-Room-Reservation-Tracker
 <br>COP 3003 C++  group project for managing study room reservations 
-<br>Developement Enviornment
+<br>Development Environment
 <br>Operating System: Windows
 <br>IDE: Microsoft Visual Studio
 <br>Compiler: MSVC (Microsoft C++ compiler)
@@ -20,7 +20,7 @@
 <br> View All Rooms: Implemented and tested successfully.
 <br>Reserve a Room:Implemented.
 <br>Cancel a Reservation: Implemented.
-<br> The View All Rooms button displays the room number, floor, capactity, and availability of all 12 rooms.
+<br> The View All Rooms button displays the room number, floor, capacity, and availability of all 12 rooms.
 <br> Data Persistence :
 <br> Reservation data is saved in a CSV file. 
 <br> Reservations are restored when the application restarts.
@@ -33,3 +33,8 @@
 <br> Team Members
 <br> Dhrusha Patel
 <br> Kirill Milov
+ ## AI Use and Academic Intergrity
+<br> Tool used: ChatGPT
+<br> Dhrusha: Purpose: Learning C++ concepts, debugging, understanding errors and learning GitHub
+<br> Kirill: Understanding programming concepts.
+<br> Additional assistance: Understanding project requirements and organizing submission evidence. 
